@@ -1,0 +1,43 @@
+* { box-sizing:border-box }
+body { margin:0; color:#39274f; background:#fff6e6; font:16px/1.45 system-ui,sans-serif }
+main { width:min(94%, 800px, 112vh); margin:auto; text-align:center; padding:10px 0 20px }
+nav { display:flex; align-items:center; gap:4%; font-size:clamp(13px,3vw,16px); font-weight:700 }
+a { color:inherit; text-decoration:none; padding:12px 0 }
+button { padding:0; border:0; background:none; color:inherit; touch-action:manipulation }
+button:enabled { cursor:pointer }
+button:focus-visible, a:focus-visible { outline:4px solid #ef9440; outline-offset:3px }
+#sound, #again { border-radius:50%; background:#482961; color:white; width:44px; height:44px; font-size:25px }
+#sound { margin-left:auto }
+#sound[aria-pressed=false] { text-decoration:line-through; background:#78677f }
+h1 { margin:5px 0 14px; font: bold clamp(24px,5vw,40px) Georgia,serif }
+#stage { position:relative; aspect-ratio:8/5; background:url(stage.svg) center/cover; overflow:hidden; border-radius:20px; box-shadow:0 6px #692944 }
+#stage button, #star, #magic { position:absolute; border-radius:40%; transform-origin:center bottom }
+#stage button { width:31%; bottom:14% }
+#stage button:enabled > * { animation:invite 2s infinite; filter:drop-shadow(0 0 6px #fff3ad) }
+#stage button:enabled:hover { filter:drop-shadow(0 0 12px white) }
+img, svg { width:100%; display:block }
+#lion { left:12% }
+#elephant { right:12% }
+#stage #moon { left:43%; top:17%; bottom:auto; width:14%; min-width:44px }
+#stage #flower { left:43%; width:14%; min-width:44px }
+#star { left:45%; width:10%; top:56%; filter:drop-shadow(0 0 10px gold); pointer-events:none; transition:top 1s,left 1s }
+[data-scene=start] #star { animation:fall 1.4s both }
+[data-scene=start] #flower { visibility:hidden }
+[data-scene=choose] #star { top:40% }
+[data-scene=sky] #star { top:21%; left:55% }
+[data-scene=garden] #star { top:68%; width:8%; left:46% }
+[data-scene=garden] #flower { filter:drop-shadow(0 0 18px gold) }
+#magic { inset:0; pointer-events:none; color:#fff9b7; font-size:clamp(14px,4vw,36px) }
+#magic span { position:absolute; animation:float 2s ease-in-out infinite alternate }
+#stage .perform { animation:bow .55s 3 }
+section { margin:24px auto 12px; max-width:640px }
+strong { font-size:clamp(18px,3vw,23px) }
+p { margin:8px 0; color:#674f68 }
+#again { width:60px; height:60px; font-size:36px }
+@keyframes fall { from { transform:translate(120%,-250%) rotate(160deg) } 75% { transform:translateY(12%) } }
+@keyframes invite { 50% { transform:translateY(-5%) scale(1.04) } }
+@keyframes bow { 50% { transform:rotate(8deg) translateY(-8%) } }
+@keyframes float { to { transform:translateY(-50%) rotate(15deg); opacity:.5 } }
+@media (prefers-reduced-motion:reduce) {
+  #stage *, #stage button:enabled > *, #stage #star { animation:none; transition:none }
+}

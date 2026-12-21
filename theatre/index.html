@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Куди впала зірочка? — Family Portal</title>
+  <link rel="icon" href="star.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="play.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Навігація Family Portal">
+    <a href="../games/" aria-label="До розділу «Ігрова кімната»">← До розділу</a>
+    <a href="../">⌂ На головну</a>
+    <button id="sound" aria-label="Звук" aria-pressed="true">♫</button>
+  </nav>
+  <h1>Куди впала зірочка?</h1>
+  <div id="stage" data-scene="start" role="group" aria-label="Сцена">
+    <button id="lion" aria-label="Левеня"><img src="lion.svg" alt=""></button>
+    <button id="elephant" aria-label="Слоненя"><img src="elephant.svg" alt=""></button>
+    <button id="moon" aria-label="До місяця" disabled>
+      <svg viewBox="0 0 100 100"><path fill="#fff2b6" d="M68 6A46 46 0 1 0 95 63Q31 75 68 6"/><path stroke="#714335" stroke-width="4" fill="none" stroke-linecap="round" d="M26 50q6 7 11 0m3 14q4 5 9 0"/></svg>
+    </button>
+    <button id="flower" aria-label="До квітки" disabled>
+      <svg viewBox="0 0 100 100">
+        <path stroke="#83df8b" stroke-width="7" fill="#83df8b" d="M50 47V98M50 92Q28 90 21 75Q42 74 50 92M50 92Q55 72 80 74Q71 91 50 92"/>
+        <g fill="#ffabbc"><circle cx="50" cy="20" r="18"/><circle cx="30" cy="36" r="18"/><circle cx="70" cy="36" r="18"/><circle cx="38" cy="55" r="18"/><circle cx="62" cy="55" r="18"/></g>
+        <circle cx="50" cy="38" r="16" fill="#ffcb52"/>
+      </svg>
+    </button>
+    <img id="star" src="star.svg" alt="Зірочка">
+    <div id="magic" aria-hidden="true"></div>
+  </div>
+  <section aria-live="polite">
+    <strong id="line"></strong>
+    <p id="cue"></p>
+  </section>
+  <button id="again" aria-label="Зіграти ще раз">↻</button>
+</main>
+</body>
+</html>
