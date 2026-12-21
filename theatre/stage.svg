@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172358"/><stop offset=".75" stop-color="#8364a9"/><stop offset="1" stop-color="#ffac85"/></linearGradient>
+<linearGradient id="velvet"><stop stop-color="#591744"/><stop offset=".5" stop-color="#bc3659"/><stop offset="1" stop-color="#711639"/></linearGradient>
+<pattern id="stars" width="173" height="149" patternUnits="userSpaceOnUse">
+<path fill="#ffe5aa" d="M56 19l3 10 8 3-8 3-3 10-3-10-8-3 8-3Z"/><g fill="#fff5ce"><circle cx="127" cy="84" r="3"/><circle cx="25" cy="106" r="2"/><circle cx="155" cy="22" r="2"/></g>
+</pattern>
+<g id="wing">
+<path fill="url(#velvet)" d="M0 0H142Q122 165 51 272Q85 366 97 500H0"/>
+<path fill="#5b1739" d="M90 0Q73 167 30 277Q60 358 59 500H34Q38 355 16 272Q53 142 47 0"/>
+<path stroke="#ffca65" stroke-width="14" d="M0 269l61 8"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V500H0Z"/>
+<path fill="url(#stars)" d="M0 0H800V350H0Z"/>
+<path fill="#244874" d="M0 298Q126 203 379 345Q643 199 800 280V500H0"/>
+<path fill="#216270" d="M0 340Q130 296 410 359Q690 285 800 338V500H0"/>
+<ellipse cx="400" cy="451" rx="520" ry="92" fill="#36877f"/>
+<ellipse cx="400" cy="423" rx="342" ry="40" fill="#65ab89"/>
+<path fill="#a55347" stroke="#ffca65" stroke-width="6" d="M0 472H800V510H0Z"/>
+<use href="#wing"/><use href="#wing" transform="translate(800) scale(-1 1)"/>
+<path fill="#a12551" stroke="#ffca65" stroke-width="6" d="M-10-10V75Q119 123 245 39Q400 111 555 39Q681 123 810 75V-10Z"/>
+<path fill="#76183f" d="M0 0H800V40Q665 76 555 14Q400 71 245 14Q135 76 0 40"/>
+</svg>
