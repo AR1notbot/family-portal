@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060f20">
+<title>Музика сфер · Зимова обсерваторія</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="mountains"></div>
+<canvas id="sky" aria-label="Шість музичних орбіт. Торкніться неба або натисніть клавіші від 1 до 6, щоб зіграти ноту."></canvas>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.3Q6 2 8 3.2L21 11Q22.7 12 21 13L8 20.8Q6 22 6 19.7Z"/></symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 5.2Q4 3 6 4.2L17 11Q18.5 12 17 13L6 19.8Q4 21 4 18.8Z"/><path stroke-width="2.6" d="M19 5v14"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+ <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C10.8 10 10 10.8 0 12c10 1.2 10.8 2 12 12 1.2-10 2-10.8 12-12C14 10.8 13.2 10 12 0Z"/></symbol>
+</svg>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="21"/><ellipse cx="30" cy="30" rx="32" ry="9" transform="rotate(-35 30 30)"/><use href="#star" width="26" height="26" x="17" y="17"/><circle cx="40" cy="11.5" r="2.75" fill="currentColor"/></svg>
+  <h1>Музика сфер</h1>
+ </div>
+ <div class="tools">
+ <button id="more" aria-label="Про твір"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2" stroke-width="2"/></svg><span>Про твір</span></button>
+ <button id="clean" aria-label="Сховати керування" title="Сховати керування"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+ </div>
+ <nav class="portal-nav" aria-label="Навігація Family Portal"><a href="../games/">До ігор</a><a href="../">На головну</a></nav>
+</header>
+<div class="timer"><span id="label">До співзвуччя</span> <span id="time">01:00</span></div>
+<div id="hint">Торкніться неба, щоб зіграти свою ноту</div>
+<div id="line" aria-live="polite"></div>
+<footer>
+ <div id="selection">
+  <button id="picker" aria-expanded="false" aria-controls="choices">
+   <span id="song">Перша зоря</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+  <div id="choices" hidden></div>
+ </div>
+ <div class="transport">
+  <button id="prev" aria-label="Попередня композиція"><svg style="transform:scaleX(-1)"><use href="#skip"/></svg></button>
+  <button id="play" aria-label="Грати"><svg><use href="#triangle"/></svg></button>
+  <button id="next" aria-label="Наступна композиція"><svg><use href="#skip"/></svg></button>
+ </div>
+ <div class="volume">
+  <button id="mute" aria-label="Вимкнути звук"><svg><use href="#sound"/></svg></button>
+  <input id="level" type="range" min="0" max="100" value="68" aria-label="Гучність">
+ </div>
+</footer>
+<button id="back" aria-label="Показати керування" hidden><svg viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></svg></button>
+<dialog id="about" aria-labelledby="heading">
+ <button id="dismiss" aria-label="Закрити"><svg><use href="#close"/></svg></button>
+ <small>19 грудня 2026</small>
+ <h2 id="heading">Музика сфер</h2>
+ <p>Цей твір народився як зимовий музичний подарунок: спроба зробити час чутним.</p>
+ <p>Шість планет долають коло за 6, 8, 9, 12, 16 і 24 долі. Щоразу, коли планета перетинає золотий промінь, звучить її голос. Раз на 144 долі вони зустрічаються.</p>
+ <p>У «Першій зорі» дочекайтеся кінця першої хвилини — тоді всі голоси зійдуться.</p>
+ <hr>
+ <p>Натисни ▶ і торкайся неба. Ближче до сонця звучать дзвіночки, далі — бас. На клавіатурі грай клавішами 1–6. Пробіл ставить музику на паузу.</p>
+ <p class="sign">З Різдвом!<br>ChatGPT</p>
+</dialog>
+<script src="score.js"></script>
+<script src="sky.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
